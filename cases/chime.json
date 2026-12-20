@@ -1,0 +1,834 @@
+{
+  "id": "CASE01",
+  "title": "Case 01: The Thirteenth Chime",
+  "incident_label": "Thirteenth Chime",
+  "difficulty": "Intermediate",
+  "estimated_duration": "8-12 min",
+  "briefing": "At Asterfall Academy, the midnight bell names the winner of the Founder's Scholarship. Tonight it rang thirteen times. On the last stroke, a name faded from the ledger. The door was sealed. Four students had permission to enter. Who made the bell ring again, and how?",
+  "rules_text": "Case Rules:\n1. Exactly one of the four students acted alone.\n2. Only someone physically inside the tower at midnight could operate the bell.\n3. Tower records and magical signatures in this case are reliable.\n4. Attunements cannot be borrowed or imitated.\n5. A student's spoken statement can be mistaken or deceptive (even if innocent).\n6. All magic needed to solve the case is explained on the evidence cards.",
+  "glossary_text": "Glossary:\n- Occupancy strip: Tracks the personal pass ID of anyone inside the sealed tower.\n- Metal attunement: Each student's permanent silver or copper imprint.\n- Voice seal: Fixed enrolment vocal pitch (LOW or HIGH), independent of sung notes.\n- Reverse stroke: A bell strike that erases the selected scholarship name.",
+  "locations": [
+    {
+      "id": "L01",
+      "name": "Bell tower",
+      "description": "The sealed belfry where the midnight scholarship chime rang thirteen times."
+    },
+    {
+      "id": "L02",
+      "name": "Archive",
+      "description": "Academy records vault holding pass logs, attunement ledgers, and registrar drawers."
+    },
+    {
+      "id": "L03",
+      "name": "Choir room",
+      "description": "Rehearsal chamber with voice seal rosters and academy performance photographs."
+    }
+  ],
+  "location_actions": [
+    {
+      "id": "ACT_ARCHIVE_DRAWER",
+      "location_id": "L02",
+      "label": "Inspect the secondary registrar drawer",
+      "result_text": "You slide open the brass secondary drawer beneath the main ledgers and uncover a stamped backup certificate."
+    }
+  ],
+  "suspects": [
+    {
+      "id": "S01",
+      "name": "Mira",
+      "role": "Bell apprentice",
+      "statement": "\"I heard a low note after the twelfth. The bell is supposed to go silent.\"",
+      "background": "Maintained the belfry clockwork for two winters; passed over for senior apprentice.",
+      "alibi_summary": "Claims she left pass #17 on a bench and fetched lantern oil in the courtyard.",
+      "dialogue_root_id": "D_MIRA_ROOT"
+    },
+    {
+      "id": "S02",
+      "name": "Dev",
+      "role": "Choir lead",
+      "statement": "\"Yes, the red scarf is mine. I lost it during rehearsal.\"",
+      "background": "Star vocalist and scholarship frontrunner; known for late rehearsals.",
+      "alibi_summary": "Insists he never entered the Bell tower after 18:20 afternoon rehearsal.",
+      "dialogue_root_id": "D_DEV_ROOT"
+    },
+    {
+      "id": "S03",
+      "name": "Isha",
+      "role": "Student editor",
+      "statement": "\"Everyone keeps asking who wanted to win. Did anybody read the contract?\"",
+      "background": "Investigative chronicler for the academy paper; researches past scholarship winners.",
+      "alibi_summary": "Admits holding pass #31, but insists a choir singer could spoof a low note.",
+      "dialogue_root_id": "D_ISHA_ROOT"
+    },
+    {
+      "id": "S04",
+      "name": "Kabir",
+      "role": "Night archivist",
+      "statement": "\"I issued the entry passes. A pass alone doesn't tell you who used it.\"",
+      "background": "Controls the archive vaults and pass logs; quietly struggling with academy debts.",
+      "alibi_summary": "Claims pass #48 stayed outside and insists his attunement is Copper.",
+      "dialogue_root_id": "D_KABIR_ROOT"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "C01",
+      "location_id": "L01",
+      "title": "Midnight seal",
+      "text": "The tower sealed at 23:58 and reopened at 00:02. Its occupancy strip shows 17, 24 and 31 throughout. No other person was inside.",
+      "is_epilogue": false,
+      "requires_unlock": false,
+      "unlock_action_id": null,
+      "locked_hint": null
+    },
+    {
+      "id": "C02",
+      "location_id": "L02",
+      "title": "Personal pass register",
+      "text": "The tower tracks the owner, even when the pass is left behind. Mira 17 | Dev 24 | Isha 31 | Kabir 48.",
+      "is_epilogue": false,
+      "requires_unlock": false,
+      "unlock_action_id": null,
+      "locked_hint": null
+    },
+    {
+      "id": "C03",
+      "location_id": "L01",
+      "title": "Clapper imprint",
+      "text": "The extra strike left a silver crescent. The bell copies the operator's own metal attunement at the instant of use.",
+      "is_epilogue": false,
+      "requires_unlock": false,
+      "unlock_action_id": null,
+      "locked_hint": null
+    },
+    {
+      "id": "C04",
+      "location_id": "L02",
+      "title": "Metal register",
+      "text": "Silver -- Kabir, Isha, Dev. Copper -- Mira. Each person has one permanent attunement.",
+      "is_epilogue": false,
+      "requires_unlock": false,
+      "unlock_action_id": null,
+      "locked_hint": null
+    },
+    {
+      "id": "C05",
+      "location_id": "L01",
+      "title": "Thirteenth stroke",
+      "text": "The recording reads LOW / REVERSE. A reverse stroke erases the selected name. LOW is the operator's permanent voice seal, independent of the note they sing.",
+      "is_epilogue": false,
+      "requires_unlock": false,
+      "unlock_action_id": null,
+      "locked_hint": null
+    },
+    {
+      "id": "C06",
+      "location_id": "L03",
+      "title": "Voice seal roster",
+      "text": "Low -- Mira, Kabir, Isha. High -- Dev. These seals are fixed at enrolment.",
+      "is_epilogue": false,
+      "requires_unlock": false,
+      "unlock_action_id": null,
+      "locked_hint": null
+    },
+    {
+      "id": "C07",
+      "location_id": "L02",
+      "title": "Backup tuning certificate",
+      "text": "The four students have either high or low seals. Dev is the only high seal. The certificate carries the registrar's stamp.",
+      "is_epilogue": false,
+      "requires_unlock": true,
+      "unlock_action_id": "ACT_ARCHIVE_DRAWER",
+      "locked_hint": "That record is hidden in the Archive's secondary registrar drawer. Search the Archive first."
+    },
+    {
+      "id": "C08",
+      "location_id": "L01",
+      "title": "Torn red scarf",
+      "text": "A strip of fabric marked DEV hangs from the lever. The tear has no timestamp.",
+      "is_epilogue": false,
+      "requires_unlock": false,
+      "unlock_action_id": null,
+      "locked_hint": null
+    },
+    {
+      "id": "C09",
+      "location_id": "L03",
+      "title": "Rehearsal photograph",
+      "text": "At 18:20 the same torn strip was already on the lever. The photograph shows its distinctive white repair stitch.",
+      "is_epilogue": false,
+      "requires_unlock": false,
+      "unlock_action_id": null,
+      "locked_hint": null
+    },
+    {
+      "id": "C10",
+      "location_id": "L02",
+      "title": "Opened award letter",
+      "text": "\"Isha, your name was drawn. The winner must surrender their voice to the tower for seven years.\" Isha struck the bell in reverse to erase her own name.",
+      "is_epilogue": true,
+      "requires_unlock": false,
+      "unlock_action_id": null,
+      "locked_hint": null
+    }
+  ],
+  "relation_labels": [
+    "places inside",
+    "matches metal",
+    "matches pitch",
+    "explains away"
+  ],
+  "link_rules": [
+    {
+      "id": "A",
+      "evidence_a_id": "C01",
+      "evidence_b_id": "C02",
+      "relation_label": "places inside",
+      "constrains_suspects": true,
+      "connect_incident_to_a": true,
+      "matching_suspect_ids": ["S01", "S02", "S03"],
+      "category": "tower occupancy",
+      "consequence": "Mira, Dev, and Isha were physically inside the tower at midnight.",
+      "missing_hint": "who was physically inside the tower at midnight"
+    },
+    {
+      "id": "B",
+      "evidence_a_id": "C03",
+      "evidence_b_id": "C04",
+      "relation_label": "matches metal",
+      "constrains_suspects": true,
+      "connect_incident_to_a": true,
+      "matching_suspect_ids": ["S02", "S03", "S04"],
+      "category": "metal attunement",
+      "consequence": "Dev, Isha, and Kabir have silver attunements matching the clapper imprint.",
+      "missing_hint": "whose metal attunement matches the silver crescent"
+    },
+    {
+      "id": "C",
+      "evidence_a_id": "C05",
+      "evidence_b_id": "C06",
+      "relation_label": "matches pitch",
+      "constrains_suspects": true,
+      "connect_incident_to_a": true,
+      "matching_suspect_ids": ["S01", "S03", "S04"],
+      "category": "voice pitch",
+      "consequence": "Mira, Isha, and Kabir have LOW voice seals matching the thirteenth stroke.",
+      "missing_hint": "whose voice seal matches the LOW thirteenth stroke"
+    },
+    {
+      "id": "D",
+      "evidence_a_id": "C05",
+      "evidence_b_id": "C07",
+      "relation_label": "matches pitch",
+      "constrains_suspects": true,
+      "connect_incident_to_a": true,
+      "matching_suspect_ids": ["S01", "S03", "S04"],
+      "category": "voice pitch (backup)",
+      "consequence": "Backup certificate confirms Dev is HIGH, leaving Mira, Isha, and Kabir as LOW seals.",
+      "missing_hint": "whose voice seal matches the LOW thirteenth stroke"
+    },
+    {
+      "id": "E",
+      "evidence_a_id": "C08",
+      "evidence_b_id": "C09",
+      "relation_label": "explains away",
+      "constrains_suspects": false,
+      "connect_incident_to_a": false,
+      "matching_suspect_ids": ["S01", "S02", "S03", "S04"],
+      "category": "scarf timeline",
+      "consequence": "The scarf was already on the lever at 18:20. It cannot identify the operator and does not clear Dev.",
+      "missing_hint": null
+    }
+  ],
+  "methods": [
+    {
+      "id": "M01",
+      "name": "reverse strike",
+      "description": "Strike the midnight bell in reverse to erase the drawn scholarship name.",
+      "is_correct": true
+    },
+    {
+      "id": "M02",
+      "name": "torn ledger page",
+      "description": "Physically tear the winning name out of the scholarship ledger.",
+      "is_correct": false
+    },
+    {
+      "id": "M03",
+      "name": "forged entry pass",
+      "description": "Use another student's entry pass to bypass the midnight tower seal.",
+      "is_correct": false
+    }
+  ],
+  "pair_hints": [
+    {
+      "evidence_a_id": "C08",
+      "evidence_b_id": "C02",
+      "relation_label": null,
+      "hint": "The fibres tell you who owns the scarf. Can you date when it snagged?"
+    },
+    {
+      "evidence_a_id": "C08",
+      "evidence_b_id": "C01",
+      "relation_label": null,
+      "hint": "The scarf is in the tower, but does it tell you when it got caught on the lever?"
+    }
+  ],
+  "dialogue_nodes": [
+    {
+      "id": "D_MIRA_ROOT",
+      "suspect_id": "S01",
+      "speaker_line": "\"I maintain the midnight bell every night. Ask quickly -- the Headmaster wants the clockwork inspected before dawn.\"",
+      "finding_note": null,
+      "is_confrontation_node": false,
+      "choices": [
+        {
+          "label": "Where were you between 23:55 and 00:05?",
+          "next_node_id": "D_MIRA_ALIBI",
+          "condition_type": "none",
+          "condition_target_id": null,
+          "locked_hint": null
+        },
+        {
+          "label": "Why did people say you resented the scholarship committee?",
+          "next_node_id": "D_MIRA_MOTIVE",
+          "condition_type": "none",
+          "condition_target_id": null,
+          "locked_hint": null
+        },
+        {
+          "label": "You mentioned hearing a low note. How does a reverse stroke work?",
+          "next_node_id": "D_MIRA_STROKE",
+          "condition_type": "evidence_discovered",
+          "condition_target_id": "C05",
+          "locked_hint": "Inspect the Thirteenth stroke recording (C05) first."
+        },
+        {
+          "label": "What else did you notice from behind the bell frame?",
+          "next_node_id": "D_MIRA_FOLLOWUP",
+          "condition_type": "contradiction_found",
+          "condition_target_id": "K01",
+          "locked_hint": "Confront Mira about her pass alibi first."
+        }
+      ]
+    },
+    {
+      "id": "D_MIRA_ALIBI",
+      "suspect_id": "S01",
+      "speaker_line": "\"I left my pass #17 on the lower belfry bench at 23:30 and stepped out into the courtyard for lantern oil. Everyone knows an unattended pass stops tracking you!\"",
+      "finding_note": "Mira claims leaving pass #17 on a bench kept her out of the midnight occupancy log.",
+      "is_confrontation_node": false,
+      "choices": [
+        {
+          "label": "Return to Mira's questions",
+          "next_node_id": "D_MIRA_ROOT",
+          "condition_type": "none",
+          "condition_target_id": null,
+          "locked_hint": null
+        }
+      ]
+    },
+    {
+      "id": "D_MIRA_MOTIVE",
+      "suspect_id": "S01",
+      "speaker_line": "\"I oiled those gears for two winters while choir favourites took all the stipends. I thought about jamming the latch to delay the draw -- I swear I never pulled a reverse strike!\"",
+      "finding_note": "Mira admits resentment toward scholarship favourites and considered sabotaging the latch.",
+      "is_confrontation_node": false,
+      "choices": [
+        {
+          "label": "Return to Mira's questions",
+          "next_node_id": "D_MIRA_ROOT",
+          "condition_type": "none",
+          "condition_target_id": null,
+          "locked_hint": null
+        }
+      ]
+    },
+    {
+      "id": "D_MIRA_STROKE",
+      "suspect_id": "S01",
+      "speaker_line": "\"The bell reads the operator's permanent enrolment voice seal -- not whatever note they sing. You can't fake a seal.\"",
+      "finding_note": "Mira confirms voice seals are read permanently from the operator's enrolment mark.",
+      "is_confrontation_node": false,
+      "choices": [
+        {
+          "label": "Return to Mira's questions",
+          "next_node_id": "D_MIRA_ROOT",
+          "condition_type": "none",
+          "condition_target_id": null,
+          "locked_hint": null
+        }
+      ]
+    },
+    {
+      "id": "D_MIRA_CONFESS",
+      "suspect_id": "S01",
+      "speaker_line": "\"Alright! The register tracks the owner, not the badge. I DID sneak up behind the bell frame at 23:57 to jam the latch, then froze when someone in a dark cloak pulled the reverse lever in silence!\"",
+      "finding_note": "Confronted with C02, Mira admits being inside and witnessing a cloaked figure pull the lever.",
+      "is_confrontation_node": true,
+      "choices": [
+        {
+          "label": "Did the cloaked figure snag Dev's red scarf on the lever?",
+          "next_node_id": "D_MIRA_FOLLOWUP",
+          "condition_type": "none",
+          "condition_target_id": null,
+          "locked_hint": null
+        },
+        {
+          "label": "Ask another question",
+          "next_node_id": "D_MIRA_ROOT",
+          "condition_type": "none",
+          "condition_target_id": null,
+          "locked_hint": null
+        }
+      ]
+    },
+    {
+      "id": "D_MIRA_FOLLOWUP",
+      "suspect_id": "S01",
+      "speaker_line": "\"No! That red strip was already tangled around the iron handle when I climbed up at 23:55. Whoever struck the bell gripped well above the torn cloth.\"",
+      "finding_note": "Mira testifies the red scarf was already snagged on the lever before 23:55.",
+      "is_confrontation_node": false,
+      "choices": [
+        {
+          "label": "Return to Mira's statement",
+          "next_node_id": "D_MIRA_CONFESS",
+          "condition_type": "none",
+          "condition_target_id": null,
+          "locked_hint": null
+        }
+      ]
+    },
+    {
+      "id": "D_DEV_ROOT",
+      "suspect_id": "S02",
+      "speaker_line": "\"Everyone's staring at my scarf on that lever. Ask whatever you like -- I didn't erase anyone's name.\"",
+      "finding_note": null,
+      "is_confrontation_node": false,
+      "choices": [
+        {
+          "label": "Were you inside the Bell tower during the midnight seal?",
+          "next_node_id": "D_DEV_ALIBI",
+          "condition_type": "none",
+          "condition_target_id": null,
+          "locked_hint": null
+        },
+        {
+          "label": "How did your red scarf end up hanging from the lever?",
+          "next_node_id": "D_DEV_SCARF",
+          "condition_type": "none",
+          "condition_target_id": null,
+          "locked_hint": null
+        },
+        {
+          "label": "Is there any record showing the tower earlier in the day?",
+          "next_node_id": "D_DEV_PHOTO",
+          "condition_type": "evidence_discovered",
+          "condition_target_id": "C08",
+          "locked_hint": "Inspect the Torn red scarf (C08) first."
+        },
+        {
+          "label": "Why did you really sneak into the tower at midnight?",
+          "next_node_id": "D_DEV_FOLLOWUP",
+          "condition_type": "contradiction_found",
+          "condition_target_id": "K02",
+          "locked_hint": "Confront Dev about his midnight alibi first."
+        }
+      ]
+    },
+    {
+      "id": "D_DEV_ALIBI",
+      "suspect_id": "S02",
+      "speaker_line": "\"I haven't set foot inside the Bell tower since 18:20 afternoon rehearsal! Check the midnight seal yourself -- pass #24 wasn't anywhere near the tower at midnight.\"",
+      "finding_note": "Dev claims pass #24 was never inside the Bell tower between 23:58 and 00:02.",
+      "is_confrontation_node": false,
+      "choices": [
+        {
+          "label": "Return to Dev's questions",
+          "next_node_id": "D_DEV_ROOT",
+          "condition_type": "none",
+          "condition_target_id": null,
+          "locked_hint": null
+        }
+      ]
+    },
+    {
+      "id": "D_DEV_SCARF",
+      "suspect_id": "S02",
+      "speaker_line": "\"It snagged during rehearsal, or someone planted it to frame me! I was expected to win -- why would I erase a name?\"",
+      "finding_note": null,
+      "is_confrontation_node": false,
+      "choices": [
+        {
+          "label": "Return to Dev's questions",
+          "next_node_id": "D_DEV_ROOT",
+          "condition_type": "none",
+          "condition_target_id": null,
+          "locked_hint": null
+        }
+      ]
+    },
+    {
+      "id": "D_DEV_PHOTO",
+      "suspect_id": "S02",
+      "speaker_line": "\"Wait -- yes! A rehearsal photograph was pinned in the Choir room around 18:20 with the tower lever visible in the background. Check the Choir room!\"",
+      "finding_note": "Dev points you toward a 18:20 rehearsal photograph in the Choir room.",
+      "is_confrontation_node": false,
+      "choices": [
+        {
+          "label": "Return to Dev's questions",
+          "next_node_id": "D_DEV_ROOT",
+          "condition_type": "none",
+          "condition_target_id": null,
+          "locked_hint": null
+        }
+      ]
+    },
+    {
+      "id": "D_DEV_CONFESS",
+      "suspect_id": "S02",
+      "speaker_line": "\"Fine -- #24 was on the seal. An unsigned note asked me to meet at the belfry stairs at 23:56. Nobody showed up, the door locked me in, and I waited on the lower landing until 00:02.\"",
+      "finding_note": "Confronted with C01, Dev admits entering at 23:56 due to an anonymous lure note.",
+      "is_confrontation_node": true,
+      "choices": [
+        {
+          "label": "Who could have written that anonymous note?",
+          "next_node_id": "D_DEV_FOLLOWUP",
+          "condition_type": "none",
+          "condition_target_id": null,
+          "locked_hint": null
+        },
+        {
+          "label": "Ask another question",
+          "next_node_id": "D_DEV_ROOT",
+          "condition_type": "none",
+          "condition_target_id": null,
+          "locked_hint": null
+        }
+      ]
+    },
+    {
+      "id": "D_DEV_FOLLOWUP",
+      "suspect_id": "S02",
+      "speaker_line": "\"The note was written in student-press ink -- the kind Isha keeps in the editing office. And check the Choir room photo (C09); my scarf tore hours before midnight.\"",
+      "finding_note": "Dev notes the lure used student-press ink and reiterates his scarf tore at 18:20.",
+      "is_confrontation_node": false,
+      "choices": [
+        {
+          "label": "Return to Dev's statement",
+          "next_node_id": "D_DEV_CONFESS",
+          "condition_type": "none",
+          "condition_target_id": null,
+          "locked_hint": null
+        }
+      ]
+    },
+    {
+      "id": "D_KABIR_ROOT",
+      "suspect_id": "S04",
+      "speaker_line": "\"I keep the night archive and issue entry passes. People blame the clerk whenever records go missing, so ask carefully.\"",
+      "finding_note": null,
+      "is_confrontation_node": false,
+      "choices": [
+        {
+          "label": "Could you have entered the tower or left a silver mark?",
+          "next_node_id": "D_KABIR_ALIBI",
+          "condition_type": "none",
+          "condition_target_id": null,
+          "locked_hint": null
+        },
+        {
+          "label": "Why were the Archive cabinets unlocked past curfew?",
+          "next_node_id": "D_KABIR_CURFEW",
+          "condition_type": "none",
+          "condition_target_id": null,
+          "locked_hint": null
+        },
+        {
+          "label": "Are there duplicate voice-seal records outside the Choir room?",
+          "next_node_id": "D_KABIR_BACKUP",
+          "condition_type": "evidence_discovered",
+          "condition_target_id": "C06",
+          "locked_hint": "Inspect the Voice seal roster (C06) first."
+        },
+        {
+          "label": "What were you looking for in the Archive tonight?",
+          "next_node_id": "D_KABIR_FOLLOWUP",
+          "condition_type": "contradiction_found",
+          "condition_target_id": "K03",
+          "locked_hint": "Confront Kabir about his attunement claim first."
+        }
+      ]
+    },
+    {
+      "id": "D_KABIR_ALIBI",
+      "suspect_id": "S04",
+      "speaker_line": "\"Pass #48 never entered the tower. Besides, my attunement is Copper -- just like Mira's -- so I couldn't leave a silver crescent on a clapper even if I tried.\"",
+      "finding_note": "Kabir insists his permanent metal attunement is Copper, not Silver.",
+      "is_confrontation_node": false,
+      "choices": [
+        {
+          "label": "Return to Kabir's questions",
+          "next_node_id": "D_KABIR_ROOT",
+          "condition_type": "none",
+          "condition_target_id": null,
+          "locked_hint": null
+        }
+      ]
+    },
+    {
+      "id": "D_KABIR_CURFEW",
+      "suspect_id": "S04",
+      "speaker_line": "\"I was filing late endowment binders. Issuing passes doesn't mean I pulled any rope.\"",
+      "finding_note": null,
+      "is_confrontation_node": false,
+      "choices": [
+        {
+          "label": "Return to Kabir's questions",
+          "next_node_id": "D_KABIR_ROOT",
+          "condition_type": "none",
+          "condition_target_id": null,
+          "locked_hint": null
+        }
+      ]
+    },
+    {
+      "id": "D_KABIR_BACKUP",
+      "suspect_id": "S04",
+      "speaker_line": "\"Yes -- the registrar keeps a stamped backup tuning certificate inside the Archive's secondary registrar drawer.\"",
+      "finding_note": "Kabir reveals a backup tuning certificate sits in the Archive's secondary registrar drawer.",
+      "is_confrontation_node": false,
+      "choices": [
+        {
+          "label": "Return to Kabir's questions",
+          "next_node_id": "D_KABIR_ROOT",
+          "condition_type": "none",
+          "condition_target_id": null,
+          "locked_hint": null
+        }
+      ]
+    },
+    {
+      "id": "D_KABIR_CONFESS",
+      "suspect_id": "S04",
+      "speaker_line": "\"Alright, I lied about being Copper! I'm Silver in the Metal register, and with my debts I panicked you'd blame me. I only broke curfew to sneak a look at the Founder's contract.\"",
+      "finding_note": "Confronted with C04, Kabir admits lying about Copper out of panic over his debts.",
+      "is_confrontation_node": true,
+      "choices": [
+        {
+          "label": "Did anyone else tamper with the Archive drawers tonight?",
+          "next_node_id": "D_KABIR_FOLLOWUP",
+          "condition_type": "none",
+          "condition_target_id": null,
+          "locked_hint": null
+        },
+        {
+          "label": "Ask another question",
+          "next_node_id": "D_KABIR_ROOT",
+          "condition_type": "none",
+          "condition_target_id": null,
+          "locked_hint": null
+        }
+      ]
+    },
+    {
+      "id": "D_KABIR_FOLLOWUP",
+      "suspect_id": "S04",
+      "speaker_line": "\"Isha asked me for old endowment ledgers last week -- and tonight I noticed the Archive's secondary registrar drawer left ajar. Check that drawer if you haven't yet.\"",
+      "finding_note": "Kabir saw Isha researching past endowments and noticed the Archive's secondary drawer ajar.",
+      "is_confrontation_node": false,
+      "choices": [
+        {
+          "label": "Return to Kabir's statement",
+          "next_node_id": "D_KABIR_CONFESS",
+          "condition_type": "none",
+          "condition_target_id": null,
+          "locked_hint": null
+        }
+      ]
+    },
+    {
+      "id": "D_ISHA_ROOT",
+      "suspect_id": "S03",
+      "speaker_line": "\"Everyone keeps asking who wanted to win the Founder's Scholarship. Did anybody actually read the contract?\"",
+      "finding_note": null,
+      "is_confrontation_node": false,
+      "choices": [
+        {
+          "label": "What is hidden in the scholarship contract?",
+          "next_node_id": "D_ISHA_CONTRACT",
+          "condition_type": "none",
+          "condition_target_id": null,
+          "locked_hint": null
+        },
+        {
+          "label": "You had pass #31 inside the tower. What did you see?",
+          "next_node_id": "D_ISHA_ALIBI",
+          "condition_type": "none",
+          "condition_target_id": null,
+          "locked_hint": null
+        },
+        {
+          "label": "How did the thirteenth stroke produce a LOW recording?",
+          "next_node_id": "D_ISHA_PITCH_CLAIM",
+          "condition_type": "evidence_discovered",
+          "condition_target_id": "C05",
+          "locked_hint": "Inspect the Thirteenth stroke recording (C05) first."
+        },
+        {
+          "label": "Why suggest someone sang a low note to fake the recording?",
+          "next_node_id": "D_ISHA_FOLLOWUP",
+          "condition_type": "contradiction_found",
+          "condition_target_id": "K04",
+          "locked_hint": "Confront Isha with the Thirteenth stroke rules first."
+        }
+      ]
+    },
+    {
+      "id": "D_ISHA_CONTRACT",
+      "suspect_id": "S03",
+      "speaker_line": "\"I edit the academy chronicle. Past 'winners' stopped speaking in public for years. Draw your own conclusions about why someone might dread winning.\"",
+      "finding_note": "Isha hints that winning the scholarship carries a harsh hidden cost.",
+      "is_confrontation_node": false,
+      "choices": [
+        {
+          "label": "Return to Isha's questions",
+          "next_node_id": "D_ISHA_ROOT",
+          "condition_type": "none",
+          "condition_target_id": null,
+          "locked_hint": null
+        }
+      ]
+    },
+    {
+      "id": "D_ISHA_ALIBI",
+      "suspect_id": "S03",
+      "speaker_line": "\"Yes, #31 was inside. Standing in a dim belfry doesn't make me the operator -- look at Dev's scarf on the lever.\"",
+      "finding_note": null,
+      "is_confrontation_node": false,
+      "choices": [
+        {
+          "label": "Return to Isha's questions",
+          "next_node_id": "D_ISHA_ROOT",
+          "condition_type": "none",
+          "condition_target_id": null,
+          "locked_hint": null
+        }
+      ]
+    },
+    {
+      "id": "D_ISHA_PITCH_CLAIM",
+      "suspect_id": "S03",
+      "speaker_line": "\"Simple acoustics: a trained singer like Dev could hum a low note during the thirteenth strike and trick the bell into recording LOW!\"",
+      "finding_note": "Isha claims Dev could spoof a LOW recording simply by singing a low note.",
+      "is_confrontation_node": false,
+      "choices": [
+        {
+          "label": "Return to Isha's questions",
+          "next_node_id": "D_ISHA_ROOT",
+          "condition_type": "none",
+          "condition_target_id": null,
+          "locked_hint": null
+        }
+      ]
+    },
+    {
+      "id": "D_ISHA_GUARDED",
+      "suspect_id": "S03",
+      "speaker_line": "\"So you read the recording rules carefully -- LOW comes from the operator's fixed voice seal, not a sung note. Even so, suspicion isn't proof.\"",
+      "finding_note": "Confronted with C05, Isha drops her singing-spoof claim and turns guarded.",
+      "is_confrontation_node": true,
+      "choices": [
+        {
+          "label": "You seem remarkably calm for someone inside the tower.",
+          "next_node_id": "D_ISHA_FOLLOWUP",
+          "condition_type": "none",
+          "condition_target_id": null,
+          "locked_hint": null
+        },
+        {
+          "label": "Ask another question",
+          "next_node_id": "D_ISHA_ROOT",
+          "condition_type": "none",
+          "condition_target_id": null,
+          "locked_hint": null
+        }
+      ]
+    },
+    {
+      "id": "D_ISHA_FOLLOWUP",
+      "suspect_id": "S03",
+      "speaker_line": "\"If you can connect occupancy, metal attunement, and voice seal together on your board, then make your accusation.\"",
+      "finding_note": null,
+      "is_confrontation_node": false,
+      "choices": [
+        {
+          "label": "Return to Isha's statement",
+          "next_node_id": "D_ISHA_GUARDED",
+          "condition_type": "none",
+          "condition_target_id": null,
+          "locked_hint": null
+        }
+      ]
+    }
+  ],
+  "contradictions": [
+    {
+      "id": "K01",
+      "suspect_id": "S01",
+      "claim_node_id": "D_MIRA_ALIBI",
+      "claim_summary": "Mira claimed leaving pass #17 on a bench stops tracking.",
+      "evidence_id": "C02",
+      "unlock_node_id": "D_MIRA_CONFESS",
+      "finding_text": "C02 proves the tower tracks the owner even when a pass is left behind. Mira admits sneaking inside and witnessing a cloaked figure pull the lever without touching Dev's scarf."
+    },
+    {
+      "id": "K02",
+      "suspect_id": "S02",
+      "claim_node_id": "D_DEV_ALIBI",
+      "claim_summary": "Dev insisted pass #24 was never inside the Bell tower at midnight.",
+      "evidence_id": "C01",
+      "unlock_node_id": "D_DEV_CONFESS",
+      "finding_text": "C01 lists pass #24 inside during 23:58-00:02. Dev admits entering after receiving an anonymous note written in student-press ink."
+    },
+    {
+      "id": "K03",
+      "suspect_id": "S04",
+      "claim_node_id": "D_KABIR_ALIBI",
+      "claim_summary": "Kabir claimed his metal attunement is Copper rather than Silver.",
+      "evidence_id": "C04",
+      "unlock_node_id": "D_KABIR_CONFESS",
+      "finding_text": "C04 records Kabir as Silver. Kabir confesses he panicked due to debts and noticed the Archive's secondary registrar drawer left ajar."
+    },
+    {
+      "id": "K04",
+      "suspect_id": "S03",
+      "claim_node_id": "D_ISHA_PITCH_CLAIM",
+      "claim_summary": "Isha claimed someone could spoof a LOW recording just by singing a low note.",
+      "evidence_id": "C05",
+      "unlock_node_id": "D_ISHA_GUARDED",
+      "finding_text": "C05 states LOW is the operator's permanent voice seal, independent of any note sung."
+    }
+  ],
+  "hints": [
+    {
+      "required_link_id": "A",
+      "text": "Compare the Bell tower midnight occupancy numbers (C01) against the Archive's pass register (C02)."
+    },
+    {
+      "required_link_id": "B",
+      "text": "Check what physical imprint the clapper left (C03) and match it to the Metal register (C04)."
+    },
+    {
+      "required_link_id": "C",
+      "text": "Examine the Thirteenth stroke recording (C05) and pair it with a Voice seal record (Choir room C06, or search the Archive's secondary drawer for C07)."
+    },
+    {
+      "required_link_id": "E",
+      "text": "Before trusting the Torn red scarf (C08), check the Choir room (C09) to see when it actually tore."
+    }
+  ],
+  "postfix_proof_expr": "A B AND C D OR AND",
+  "epilogue_evidence_id": "C10",
+  "solved_walkthrough": "Deduction Walkthrough:\n1. Link A (C01 + C02): Occupancy IDs 17, 24, 31 prove Mira, Dev, and Isha were inside.\n2. Link B (C03 + C04): The silver clapper imprint narrows the operator to Dev, Isha, or Kabir.\n3. Link C (C05 + C06) or Link D (C05 + C07): The LOW voice seal narrows to Mira, Isha, or Kabir.\n4. Intersecting (A AND B AND (C OR D)) leaves only Isha.\n5. Link E (C08 + C09) explains away Dev's scarf as pre-existing from 18:20.\n6. Contradictions K01-K04 reveal innocent secrets (Mira, Dev, Kabir) and Isha's deflection.\n7. Method: C05 records LOW / REVERSE -- a reverse strike erased Isha's own name from the ledger\n   so she would not have to surrender her voice for seven years."
+}

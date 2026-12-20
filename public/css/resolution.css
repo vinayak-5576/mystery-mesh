@@ -1,0 +1,533 @@
+/* Milestone 5C: Official Accusation Report, Cinematic Case Resolution & Performance Report */
+
+.acc-dossier-shell {
+  background: var(--bg-charcoal);
+  border: 1px solid var(--gold-border-strong);
+  box-shadow: var(--shadow-dossier);
+}
+
+.acc-stepper {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-bottom: 1px solid var(--gold-border);
+  background: rgba(11, 16, 24, 0.88);
+}
+
+.acc-step-btn {
+  padding: 14px 12px;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border-bottom: 2px solid transparent;
+  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease;
+}
+
+.acc-step-btn.is-completed {
+  color: var(--gold);
+}
+
+.acc-step-btn.is-active {
+  color: var(--gold-bright);
+  background: rgba(201, 169, 110, 0.12);
+  border-bottom-color: var(--gold);
+}
+
+.acc-stage-panel {
+  padding: 24px 26px;
+}
+
+.acc-stage-head h2 {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--parchment);
+}
+
+.acc-suspect-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 18px 0 22px;
+}
+
+.acc-suspect-card {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  padding: 0;
+  background: rgba(11, 16, 24, 0.8);
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  transition: border-color 180ms ease, transform 180ms var(--ease-calm), box-shadow 180ms ease;
+}
+
+.acc-suspect-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-2px);
+}
+
+.acc-suspect-card.is-selected {
+  border-color: var(--gold-bright);
+  box-shadow: 0 0 22px rgba(201, 169, 110, 0.35);
+  background: rgba(201, 169, 110, 0.12);
+}
+
+.acc-suspect-img-wrap {
+  aspect-ratio: 3 / 3.5;
+  overflow: hidden;
+}
+
+.acc-suspect-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.acc-suspect-body {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.acc-card-kicker {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.acc-card-name {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--text-primary);
+}
+
+.acc-card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.acc-method-list,
+.acc-proof-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 18px 0 22px;
+}
+
+.acc-method-card,
+.acc-proof-card {
+  width: 100%;
+  text-align: left;
+  padding: 16px 18px;
+  background: rgba(11, 16, 24, 0.8);
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius-sharp);
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.acc-proof-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  cursor: pointer;
+}
+
+.acc-proof-checkbox {
+  margin-top: 4px;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--gold);
+  flex-shrink: 0;
+}
+
+.acc-method-card:hover,
+.acc-proof-card:hover,
+.acc-method-card.is-selected,
+.acc-proof-card.is-selected {
+  border-color: var(--gold);
+  background: rgba(201, 169, 110, 0.12);
+}
+
+.acc-method-head,
+.acc-proof-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-primary);
+}
+
+.acc-proof-conseq {
+  margin: 6px 0 0;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.acc-stage-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(201, 169, 110, 0.18);
+}
+
+.acc-review-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.acc-review-box {
+  padding: 16px;
+  background: rgba(11, 16, 24, 0.78);
+  border: 1px solid var(--gold-border);
+}
+
+.acc-review-label {
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+
+.acc-review-val {
+  font-size: 0.96rem;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.acc-review-links {
+  margin: 8px 0 10px;
+  padding-left: 18px;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.acc-verdict-rejection {
+  margin: 14px 0 4px;
+  padding: 15px 18px;
+  background: rgba(132, 45, 56, 0.25);
+  border: 1px solid var(--wine-bright);
+  border-left: 4px solid var(--wine-bright);
+}
+
+/* ---------- Ceremonial Case Resolution & Performance Report ---------- */
+.res-chamber {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.res-beat {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 420ms ease, transform 420ms var(--ease-calm);
+}
+
+.res-beat.is-hidden-beat {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.res-banner-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+  background: linear-gradient(135deg, rgba(132, 45, 56, 0.25) 0%, rgba(20, 24, 32, 0.96) 100%);
+  border: 1px solid var(--gold-border-strong);
+}
+
+.res-header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.res-solved-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 2.1rem;
+  letter-spacing: 0.14em;
+  color: var(--gold-bright);
+}
+
+.res-culprit-card {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 22px;
+  padding: 22px;
+  background: var(--bg-charcoal);
+  border: 1px solid var(--gold-border);
+}
+
+.res-portrait-wrap {
+  aspect-ratio: 3 / 4;
+  border: 1px solid var(--gold-border-strong);
+  overflow: hidden;
+}
+
+.res-portrait-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.res-culprit-name {
+  margin: 8px 0 4px;
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  color: var(--parchment);
+}
+
+.res-method-box {
+  margin-top: 12px;
+  padding: 12px 14px;
+  background: rgba(11, 16, 24, 0.72);
+  border-left: 3px solid var(--gold);
+}
+
+.res-cited-list {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.res-letter-envelope {
+  padding: 26px 28px;
+  background: linear-gradient(175deg, var(--parchment) 0%, var(--parchment-aged) 100%);
+  color: var(--ink-dark);
+  border: 1px solid var(--parchment-shadow);
+  box-shadow: var(--shadow-paper);
+}
+
+.res-letter-envelope .ev-id-pill {
+  background: rgba(30, 25, 19, 0.1);
+  border-color: var(--ink-sepia);
+  color: var(--ink-dark);
+}
+
+.res-letter-envelope .ev-type-label {
+  color: var(--ink-sepia);
+}
+
+.res-letter-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.res-broken-seal {
+  width: 48px;
+  height: 48px;
+}
+
+.res-letter-title {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  color: var(--ink-dark);
+}
+
+.res-letter-prose {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.24rem;
+  line-height: 1.6;
+  color: var(--ink-dark);
+}
+
+.res-walkthrough-section {
+  padding: 22px 24px;
+  background: var(--bg-charcoal);
+  border: 1px solid var(--gold-border);
+}
+
+.res-walkthrough-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.res-step-line {
+  padding: 10px 14px;
+  background: rgba(11, 16, 24, 0.65);
+  border-left: 2px solid var(--gold);
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  color: var(--text-primary);
+}
+
+/* Performance Report */
+.perf-dossier {
+  padding: 24px 26px;
+  background: var(--bg-charcoal);
+  border: 1px solid var(--gold-border-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.perf-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--gold-border);
+}
+
+.perf-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--parchment);
+}
+
+.perf-rank-seal {
+  padding: 10px 18px;
+  background: rgba(201, 169, 110, 0.14);
+  border: 1px solid var(--gold);
+  text-align: right;
+}
+
+.perf-rank-kicker {
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.perf-rank-name {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  color: var(--gold-bright);
+}
+
+.perf-rank-score {
+  font-size: 0.84rem;
+  color: var(--text-primary);
+}
+
+.perf-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.perf-metric-cell {
+  padding: 12px 14px;
+  background: rgba(11, 16, 24, 0.72);
+  border: 1px solid rgba(201, 169, 110, 0.2);
+}
+
+.perf-metric-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.perf-metric-val {
+  margin-top: 4px;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--gold-bright);
+}
+
+.perf-score-table {
+  padding: 16px 18px;
+  background: rgba(11, 16, 24, 0.68);
+  border: 1px solid var(--gold-border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.perf-subhead {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+
+.perf-score-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.perf-score-row.is-penalty strong {
+  color: #E896A1;
+}
+
+.perf-score-row.is-total {
+  padding-top: 8px;
+  margin-top: 4px;
+  border-top: 1px solid var(--gold-border);
+  font-size: 1rem;
+  color: var(--gold-bright);
+}
+
+.res-actions-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 1120px) {
+  .acc-suspect-grid,
+  .perf-metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .acc-stepper {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .acc-review-grid,
+  .res-culprit-card {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .acc-suspect-grid,
+  .perf-metrics-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.reduced-motion .res-beat {
+  transition: none !important;
+}

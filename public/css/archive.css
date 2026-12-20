@@ -1,0 +1,232 @@
+/* Screen 2: Physical Case Archive */
+.archive-screen {
+  background:
+    radial-gradient(circle at 18% 12%, rgba(201, 169, 110, 0.07), transparent 46%),
+    var(--bg-midnight);
+}
+
+.archive-main {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 40px 36px 64px;
+  flex: 1;
+}
+
+.archive-intro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 34px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--gold-border);
+  flex-wrap: wrap;
+}
+
+.archive-kicker {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.archive-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--parchment);
+}
+
+.archive-subtitle {
+  margin: 8px 0 0;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  color: var(--text-secondary);
+  max-width: 620px;
+}
+
+.archive-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+}
+
+/* Physical Case Dossier Folder */
+.case-folder {
+  position: relative;
+  margin-top: 22px;
+  background: var(--bg-charcoal);
+  border: 1px solid var(--gold-border-strong);
+  border-radius: 0 4px 4px 4px;
+  box-shadow: var(--shadow-dossier);
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  overflow: visible;
+}
+
+.case-folder-tab {
+  position: absolute;
+  top: -28px;
+  left: -1px;
+  height: 28px;
+  padding: 0 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #1C222D;
+  border: 1px solid var(--gold-border-strong);
+  border-bottom: none;
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  letter-spacing: 0.16em;
+  color: var(--gold-bright);
+  text-transform: uppercase;
+}
+
+.case-cover-wrap {
+  position: relative;
+  background: #0D1119;
+  border-right: 1px solid var(--gold-border);
+  overflow: hidden;
+  min-height: 360px;
+}
+
+.case-cover-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(1.03);
+}
+
+.case-cover-frame {
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(201, 169, 110, 0.36);
+  pointer-events: none;
+}
+
+.case-seal-badge {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  width: 62px;
+  height: 62px;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.65));
+}
+
+.case-folder-body {
+  padding: 30px 34px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+}
+
+.case-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.meta-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid var(--gold-border);
+  color: var(--gold-bright);
+  background: rgba(201, 169, 110, 0.08);
+}
+
+.meta-stamp--wine {
+  border-color: rgba(166, 60, 73, 0.6);
+  color: #E7B8BE;
+  background: rgba(132, 45, 56, 0.25);
+}
+
+.case-folder-title {
+  margin: 12px 0 10px;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--parchment);
+}
+
+.case-folder-desc {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  line-height: 1.65;
+  color: var(--text-primary);
+}
+
+.case-progress-strip {
+  padding: 14px 18px;
+  background: rgba(11, 16, 24, 0.68);
+  border: 1px solid rgba(201, 169, 110, 0.22);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.progress-metric-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.progress-metric-val {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--gold-bright);
+  margin-top: 2px;
+}
+
+.case-folder-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-top: 6px;
+}
+
+.case-action-buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.session-note {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+@media (max-width: 880px) {
+  .archive-main {
+    padding: 28px 18px 48px;
+  }
+  .case-folder {
+    grid-template-columns: 1fr;
+  }
+  .case-cover-wrap {
+    border-right: none;
+    border-bottom: 1px solid var(--gold-border);
+    max-height: 300px;
+  }
+  .case-progress-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

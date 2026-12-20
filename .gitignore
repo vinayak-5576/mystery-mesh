@@ -1,0 +1,20 @@
+# Build outputs
+build/
+*.exe
+*.o
+*.a
+*.dll
+*.out
+
+# Python caches
+__pycache__/
+*.pyc
+*.pyo
+
+# OS / Editor / Logs
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+.vscode/
+.idea/

@@ -1,0 +1,111 @@
+@keyframes titleReveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fogDriftSlow {
+  0% {
+    transform: translate3d(-3%, 0, 0);
+  }
+  50% {
+    transform: translate3d(3%, -1%, 0);
+  }
+  100% {
+    transform: translate3d(-3%, 0, 0);
+  }
+}
+
+@keyframes fogDriftReverse {
+  0% {
+    transform: translate3d(3%, 0, 0);
+  }
+  50% {
+    transform: translate3d(-3%, 1%, 0);
+  }
+  100% {
+    transform: translate3d(3%, 0, 0);
+  }
+}
+
+@keyframes dustFloat {
+  0% {
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.55;
+  }
+  80% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translateY(-110px) translateX(18px);
+    opacity: 0;
+  }
+}
+
+@keyframes documentFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.anim-title {
+  animation: titleReveal 900ms var(--ease-calm) both;
+}
+
+.anim-title-delay-1 {
+  animation: titleReveal 900ms var(--ease-calm) 160ms both;
+}
+
+.anim-title-delay-2 {
+  animation: titleReveal 900ms var(--ease-calm) 300ms both;
+}
+
+.fog-layer-1 {
+  animation: fogDriftSlow 28s ease-in-out infinite;
+}
+
+.fog-layer-2 {
+  animation: fogDriftReverse 36s ease-in-out infinite;
+}
+
+.doc-reveal {
+  animation: documentFadeIn 480ms var(--ease-calm) both;
+}
+
+/* Reduced Motion support (OS preference + user Settings toggle) */
+@media (prefers-reduced-motion: reduce) {
+  .anim-title,
+  .anim-title-delay-1,
+  .anim-title-delay-2,
+  .fog-layer-1,
+  .fog-layer-2,
+  .doc-reveal,
+  .dust-particle {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+body.reduced-motion .anim-title,
+body.reduced-motion .anim-title-delay-1,
+body.reduced-motion .anim-title-delay-2,
+body.reduced-motion .fog-layer-1,
+body.reduced-motion .fog-layer-2,
+body.reduced-motion .doc-reveal,
+body.reduced-motion .dust-particle {
+  animation: none !important;
+  transition: none !important;
+}

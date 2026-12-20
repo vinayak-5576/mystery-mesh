@@ -1,0 +1,122 @@
+/* Local Offline Fonts (SIL Open Font License 1.1) */
+@font-face {
+  font-family: "Cinzel";
+  src: url("../assets/fonts/Cinzel-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cinzel";
+  src: url("../assets/fonts/Cinzel-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cinzel";
+  src: url("../assets/fonts/Cinzel-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("../assets/fonts/CormorantGaramond-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("../assets/fonts/CormorantGaramond-400-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("../assets/fonts/CormorantGaramond-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("../assets/fonts/CormorantGaramond-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("../assets/fonts/CormorantGaramond-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../assets/fonts/Inter-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("../assets/fonts/Inter-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("../assets/fonts/Inter-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Core Dark Academia Palette */
+  --bg-midnight: #0B1018;
+  --bg-charcoal: #141820;
+  --bg-elevated: #1A202B;
+  --bg-overlay: rgba(11, 16, 24, 0.86);
+
+  --gold: #C9A96E;
+  --gold-bright: #DFC38D;
+  --gold-dim: #8A7144;
+  --gold-border: rgba(201, 169, 110, 0.32);
+  --gold-border-strong: rgba(201, 169, 110, 0.62);
+
+  --parchment: #E8DCC4;
+  --parchment-aged: #D8C7A6;
+  --parchment-shadow: #B9A37E;
+  --ink-dark: #1E1913;
+  --ink-sepia: #524434;
+
+  --wine: #842D38;
+  --wine-deep: #5B1C24;
+  --wine-bright: #A63C49;
+
+  --text-primary: #EDE6D8;
+  --text-secondary: #B9B0A0;
+  --text-muted: #847D72;
+
+  /* Typography */
+  --font-display: "Cinzel", Georgia, serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+
+  /* Radii & Shadows */
+  --radius-sharp: 2px;
+  --radius-card: 4px;
+  --shadow-dossier: 0 22px 55px rgba(0, 0, 0, 0.62), 0 4px 14px rgba(0, 0, 0, 0.45);
+  --shadow-paper: 0 18px 42px rgba(0, 0, 0, 0.55), inset 0 0 48px rgba(138, 113, 68, 0.16);
+
+  /* Transitions */
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+}

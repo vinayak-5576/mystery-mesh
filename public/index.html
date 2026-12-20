@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MysteryMesh — Interactive Detective Archive</title>
+  <link rel="stylesheet" href="css/theme.css?v=5d" />
+  <link rel="stylesheet" href="css/base.css?v=5d" />
+  <link rel="stylesheet" href="css/animations.css?v=5d" />
+  <link rel="stylesheet" href="css/landing.css?v=5d" />
+  <link rel="stylesheet" href="css/archive.css?v=5d" />
+  <link rel="stylesheet" href="css/briefing.css?v=5d" />
+  <link rel="stylesheet" href="css/shell.css?v=5d" />
+  <link rel="stylesheet" href="css/workspace.css?v=5d" />
+  <link rel="stylesheet" href="css/board.css?v=5d" />
+  <link rel="stylesheet" href="css/resolution.css?v=5d" />
+  <link rel="stylesheet" href="css/dsa-lab.css?v=5d" />
+</head>
+<body>
+  <!-- Inline SVG Symbol Library (Original Identity, Wax Seal & UI Icons) -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="icon-emblem" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.85" />
+      <circle cx="32" cy="32" r="21" fill="none" stroke="currentColor" stroke-width="0.9" stroke-dasharray="2 3.2" />
+      <path d="M32 10 L40 24 L32 42 L24 24 Z" fill="none" stroke="currentColor" stroke-width="1.35" />
+      <path d="M18 39 Q32 47 46 39" fill="none" stroke="currentColor" stroke-width="1.2" />
+      <circle cx="32" cy="25" r="2.6" fill="currentColor" />
+      <line x1="32" y1="5" x2="32" y2="10" stroke="#842D38" stroke-width="2.2" />
+      <circle cx="32" cy="49" r="2.2" fill="none" stroke="currentColor" stroke-width="1.3" />
+    </symbol>
+
+    <symbol id="icon-wax-seal" viewBox="0 0 72 72">
+      <path d="M36 4 C41 4 44 8 49 7 C54 6 57 11 61 14 C65 17 64 23 67 27 C70 31 66 36 67 41 C68 46 63 50 61 55 C59 60 53 60 49 64 C45 68 39 65 36 67 C33 65 27 68 23 64 C19 60 13 60 11 55 C9 50 4 46 5 41 C6 36 2 31 5 27 C8 23 7 17 11 14 C15 11 18 6 23 7 C28 8 31 4 36 4 Z"
+            fill="#842D38" stroke="#53171F" stroke-width="1.6" />
+      <circle cx="36" cy="36" r="22" fill="none" stroke="#B65B66" stroke-width="1.1" opacity="0.7" />
+      <path d="M36 20 C31 20 27 25 27 32 L25 43 L47 43 L45 32 C45 25 41 20 36 20 Z"
+            fill="none" stroke="#E8DCC4" stroke-width="1.4" opacity="0.9" />
+      <circle cx="36" cy="45.5" r="2.2" fill="#E8DCC4" opacity="0.9" />
+    </symbol>
+
+    <symbol id="icon-sound" viewBox="0 0 24 24">
+      <path d="M11 5L6 9H3v6h3l5 4V5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+      <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+    </symbol>
+
+    <symbol id="icon-help" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6" />
+      <path d="M9.5 9.2a2.6 2.6 0 0 1 5 .8c0 1.8-2.5 2.2-2.5 3.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+      <circle cx="12" cy="17.2" r="0.9" fill="currentColor" />
+    </symbol>
+
+    <symbol id="icon-settings" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.6" />
+      <path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"
+            fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+    </symbol>
+
+    <symbol id="icon-dossier" viewBox="0 0 24 24">
+      <path d="M3 7V5a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7z"
+            fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+    </symbol>
+
+    <symbol id="icon-compass" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6" />
+      <polygon points="15.5,8.5 13.4,13.4 8.5,15.5 10.6,10.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+    </symbol>
+
+    <symbol id="icon-users" viewBox="0 0 24 24">
+      <circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6" />
+      <path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+      <circle cx="16.8" cy="9.2" r="2.4" fill="none" stroke="currentColor" stroke-width="1.5" />
+      <path d="M16.5 14.3c2 .3 3.5 1.8 4 4.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+    </symbol>
+
+    <symbol id="icon-network" viewBox="0 0 24 24">
+      <circle cx="6" cy="6" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6" />
+      <circle cx="18" cy="6" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6" />
+      <circle cx="12" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6" />
+      <line x1="8.2" y1="7.2" x2="15.8" y2="6.5" stroke="currentColor" stroke-width="1.4" />
+      <line x1="7.2" y1="8.2" x2="10.8" y2="15.8" stroke="currentColor" stroke-width="1.4" />
+      <line x1="16.8" y1="8.2" x2="13.2" y2="15.8" stroke="currentColor" stroke-width="1.4" />
+    </symbol>
+
+    <symbol id="icon-notebook" viewBox="0 0 24 24">
+      <rect x="5" y="3" width="14" height="18" rx="1" fill="none" stroke="currentColor" stroke-width="1.6" />
+      <line x1="9" y1="8" x2="15" y2="8" stroke="currentColor" stroke-width="1.5" />
+      <line x1="9" y1="12" x2="15" y2="12" stroke="currentColor" stroke-width="1.5" />
+      <line x1="9" y1="16" x2="13" y2="16" stroke="currentColor" stroke-width="1.5" />
+    </symbol>
+
+    <symbol id="icon-tree" viewBox="0 0 24 24">
+      <circle cx="12" cy="5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6" />
+      <circle cx="6.5" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6" />
+      <circle cx="17.5" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6" />
+      <line x1="10.8" y1="7" x2="7.5" y2="15" stroke="currentColor" stroke-width="1.4" />
+      <line x1="13.2" y1="7" x2="16.5" y2="15" stroke="currentColor" stroke-width="1.4" />
+    </symbol>
+
+    <symbol id="icon-gavel" viewBox="0 0 24 24">
+      <path d="M14 4l6 6-2.5 2.5-6-6L14 4zM11.5 9.5L4 17l2 2 7.5-7.5M3 20h10"
+            fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+    </symbol>
+
+    <symbol id="icon-arrow-left" viewBox="0 0 24 24">
+      <path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </symbol>
+
+    <symbol id="icon-lock" viewBox="0 0 24 24">
+      <rect x="5" y="11" width="14" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6" />
+      <path d="M8 11V7.5a4 4 0 0 1 8 0V11" fill="none" stroke="currentColor" stroke-width="1.6" />
+    </symbol>
+
+    <symbol id="icon-search" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6" />
+      <line x1="16" y1="16" x2="21" y2="21" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+    </symbol>
+  </svg>
+
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Global Backend Unavailability Banner -->
+  <div id="backend-status-banner" class="status-banner" role="alert">
+    <span id="backend-status-msg">Backend server unreachable.</span>
+    <button id="btn-retry-backend" class="btn btn-ghost">Retry Connection</button>
+  </div>
+
+  <!-- ==================== SCREEN 1: CINEMATIC LANDING ==================== -->
+  <section id="screen-landing" class="screen landing-screen is-active" data-screen="landing">
+    <div class="landing-bg" aria-hidden="true"></div>
+    <div class="landing-vignette" aria-hidden="true"></div>
+    <div class="fog-layer fog-layer-1" aria-hidden="true"></div>
+    <div class="fog-layer fog-layer-2" aria-hidden="true"></div>
+    <div id="dust-container" class="dust-container" aria-hidden="true"></div>
+
+    <header class="landing-header">
+      <span class="landing-edition">Asterfall Investigative Archives</span>
+      <div class="landing-utility">
+        <button class="icon-btn" data-sound-toggle aria-pressed="true">
+          <svg><use href="#icon-sound"></use></svg>
+          <span data-sound-label>Sound: On</span>
+        </button>
+        <button id="btn-open-howto" class="icon-btn">
+          <svg><use href="#icon-help"></use></svg>
+          <span>How to Play</span>
+        </button>
+        <button id="btn-open-settings" class="icon-btn">
+          <svg><use href="#icon-settings"></use></svg>
+          <span>Settings</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="landing-main">
+      <div class="landing-hero-box">
+        <svg class="landing-emblem anim-title" aria-hidden="true"><use href="#icon-emblem"></use></svg>
+        <h1 class="landing-wordmark anim-title">MYSTERYMESH</h1>
+        <div class="gold-rule landing-rule anim-title-delay-1" aria-hidden="true">
+          <span>&#9670;</span>
+        </div>
+        <p class="landing-tagline anim-title-delay-1">Every clue leaves a connection.</p>
+
+        <div class="landing-actions anim-title-delay-2">
+          <button id="btn-landing-begin" class="btn btn-primary">
+            <svg><use href="#icon-dossier"></use></svg>
+            <span>Begin Investigation</span>
+          </button>
+          <button id="btn-landing-continue" class="btn btn-secondary" hidden>
+            <svg><use href="#icon-compass"></use></svg>
+            <span>Continue Investigation</span>
+          </button>
+        </div>
+
+        <div id="landing-session-pill" class="landing-session-pill anim-title-delay-2" hidden>
+          <span id="landing-session-text"></span>
+        </div>
+      </div>
+    </main>
+
+    <footer class="landing-footer">
+      <span>Local C Deduction Engine &middot; 127.0.0.1</span>
+      <span>Case Archive &amp; Graph Lab</span>
+    </footer>
+  </section>
+
+  <!-- ==================== SCREEN 2: CASE ARCHIVE ==================== -->
+  <section id="screen-archive" class="screen archive-screen" data-screen="archive" aria-hidden="true">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <svg width="26" height="26" style="color:var(--gold)" aria-hidden="true"><use href="#icon-emblem"></use></svg>
+        <span class="topbar-wordmark">MYSTERYMESH</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" data-nav-screen="landing">
+          <svg><use href="#icon-arrow-left"></use></svg>
+          <span>Title Screen</span>
+        </button>
+        <button class="icon-btn" data-sound-toggle aria-pressed="true">
+          <svg><use href="#icon-sound"></use></svg>
+          <span data-sound-label>Sound: On</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="archive-main">
+      <div class="archive-intro">
+        <div>
+          <div class="archive-kicker">Confidential Registry</div>
+          <h1 class="archive-title">Case Archive</h1>
+          <p class="archive-subtitle">
+            Select an official inquiry dossier from the vault. Progress is retained for the active local server session.
+          </p>
+        </div>
+      </div>
+
+      <div id="archive-cases-container" class="archive-grid"></div>
+    </main>
+  </section>
+
+  <!-- ==================== SCREEN 3: CASE BRIEFING ==================== -->
+  <section id="screen-briefing" class="screen briefing-screen" data-screen="briefing" aria-hidden="true">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <svg width="26" height="26" style="color:var(--gold)" aria-hidden="true"><use href="#icon-emblem"></use></svg>
+        <span class="topbar-wordmark">MYSTERYMESH</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" data-nav-screen="archive">
+          <svg><use href="#icon-arrow-left"></use></svg>
+          <span>Case Archive</span>
+        </button>
+        <button class="icon-btn" data-sound-toggle aria-pressed="true">
+          <svg><use href="#icon-sound"></use></svg>
+          <span data-sound-label>Sound: On</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="briefing-main">
+      <div class="briefing-toolbar">
+        <span style="font-size:0.84rem;color:var(--text-secondary);letter-spacing:0.06em;text-transform:uppercase;">
+          Confidential Case Dossier
+        </span>
+        <button id="btn-skip-briefing" class="btn btn-ghost">Skip Reveal</button>
+      </div>
+
+      <article class="dossier-sheet doc-reveal">
+        <header class="dossier-header">
+          <div>
+            <span id="briefing-case-id" class="dossier-stamp">CONFIDENTIAL DOSSIER</span>
+            <h1 id="briefing-title" class="dossier-title">Loading Case...</h1>
+            <p class="dossier-subline">Asterfall Academy &middot; Midnight Inquiry Protocol</p>
+          </div>
+          <svg class="dossier-wax-seal" aria-hidden="true"><use href="#icon-wax-seal"></use></svg>
+        </header>
+
+        <div class="chime-motif" aria-label="Thirteen chimes visual motif">
+          <span class="chime-motif-label">Midnight Chime Log (12 Expected &middot; 13th Anomalous)</span>
+          <div id="chime-ticks" class="chime-ticks">
+            <span class="chime-tick"></span><span class="chime-tick"></span><span class="chime-tick"></span>
+            <span class="chime-tick"></span><span class="chime-tick"></span><span class="chime-tick"></span>
+            <span class="chime-tick"></span><span class="chime-tick"></span><span class="chime-tick"></span>
+            <span class="chime-tick"></span><span class="chime-tick"></span><span class="chime-tick"></span>
+            <span class="chime-tick is-thirteenth" title="The Thirteenth Chime"></span>
+          </div>
+        </div>
+
+        <section class="briefing-section">
+          <h2 class="briefing-section-title">Incident Report</h2>
+          <p id="briefing-incident" class="briefing-prose"></p>
+        </section>
+
+        <section class="briefing-section">
+          <div class="briefing-two-col">
+            <div>
+              <h2 class="briefing-section-title">Locations &amp; Investigation Objectives</h2>
+              <ul id="briefing-locations-list" class="briefing-list"></ul>
+            </div>
+            <div>
+              <h2 class="briefing-section-title">Investigation Rules</h2>
+              <ol id="briefing-rules-list" class="briefing-list"></ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="briefing-section">
+          <h2 class="briefing-section-title">Academy Glossary</h2>
+          <div id="briefing-glossary-grid" class="glossary-grid"></div>
+        </section>
+
+        <section class="briefing-section">
+          <h2 class="briefing-section-title">Persons of Interest</h2>
+          <div id="briefing-suspects-grid" class="suspect-preview-grid"></div>
+        </section>
+
+        <div class="briefing-cta-bar">
+          <span class="briefing-cta-note">
+            Every deduction must be supported by validated records on your evidence board.
+          </span>
+          <button id="btn-enter-investigation" class="btn btn-primary">
+            <svg><use href="#icon-compass"></use></svg>
+            <span>Enter Investigation</span>
+          </button>
+        </div>
+      </article>
+    </main>
+  </section>
+
+  <!-- ==================== SCREEN 4: INVESTIGATION SHELL ==================== -->
+  <section id="screen-shell" class="screen shell-screen" data-screen="shell" aria-hidden="true">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <svg width="26" height="26" style="color:var(--gold)" aria-hidden="true"><use href="#icon-emblem"></use></svg>
+        <span class="topbar-wordmark">MYSTERYMESH</span>
+        <span id="shell-mode-label" class="meta-stamp" style="margin-left:8px;">Player Mode</span>
+        <button id="btn-topbar-whatif" class="btn btn-compact btn-wine" type="button" hidden style="margin-left:8px;">
+          What-if Sandbox Active &mdash; Resume / Exit
+        </button>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" data-nav-screen="briefing">
+          <svg><use href="#icon-dossier"></use></svg>
+          <span>Briefing</span>
+        </button>
+        <button class="icon-btn" data-nav-screen="archive">
+          <svg><use href="#icon-arrow-left"></use></svg>
+          <span>Archive</span>
+        </button>
+        <button class="icon-btn" data-sound-toggle aria-pressed="true">
+          <svg><use href="#icon-sound"></use></svg>
+          <span data-sound-label>Sound: On</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="shell-layout">
+      <aside class="shell-sidebar">
+        <div>
+          <div class="nav-section-label">Investigation Desk</div>
+          <nav class="shell-nav" aria-label="Investigation sections">
+            <button class="shell-nav-item is-active" type="button" data-shell-view="overview">
+              <span class="shell-nav-left">
+                <svg><use href="#icon-compass"></use></svg>
+                <span>Investigation</span>
+              </span>
+            </button>
+            <button class="shell-nav-item" type="button" data-shell-view="locations">
+              <span class="shell-nav-left">
+                <svg><use href="#icon-dossier"></use></svg>
+                <span>Locations</span>
+              </span>
+            </button>
+            <button class="shell-nav-item" type="button" data-shell-view="suspects">
+              <span class="shell-nav-left">
+                <svg><use href="#icon-users"></use></svg>
+                <span>Suspects</span>
+              </span>
+            </button>
+            <button class="shell-nav-item" type="button" data-shell-view="notebook">
+              <span class="shell-nav-left">
+                <svg><use href="#icon-notebook"></use></svg>
+                <span>Notebook</span>
+              </span>
+            </button>
+            <button class="shell-nav-item" type="button" data-shell-view="board">
+              <span class="shell-nav-left">
+                <svg><use href="#icon-network"></use></svg>
+                <span>Evidence Board</span>
+              </span>
+            </button>
+            <button class="shell-nav-item" type="button" data-shell-view="accusation" id="nav-btn-accusation">
+              <span class="shell-nav-left">
+                <svg><use href="#icon-gavel"></use></svg>
+                <span id="nav-label-accusation">Final Accusation</span>
+              </span>
+            </button>
+            <button class="shell-nav-item" type="button" data-shell-view="dsa" id="nav-btn-dsa">
+              <span class="shell-nav-left">
+                <svg><use href="#icon-tree"></use></svg>
+                <span>DSA Lab</span>
+              </span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="sidebar-session-box">
+          <strong>Session Persistence</strong>
+          Investigation progress is held by the running local C server and persists until reset or server shutdown.
+        </div>
+      </aside>
+
+      <main class="shell-content">
+        <section id="view-overview-root" class="shell-view is-active" data-shell-view="overview"></section>
+        <section id="view-locations-root" class="shell-view" data-shell-view="locations" hidden></section>
+        <section id="view-suspects-root" class="shell-view" data-shell-view="suspects" hidden></section>
+        <section id="view-interrogation-root" class="shell-view" data-shell-view="interrogation" hidden></section>
+        <section id="view-board-root" class="shell-view" data-shell-view="board" hidden></section>
+        <section id="view-notebook-root" class="shell-view" data-shell-view="notebook" hidden></section>
+        <section id="view-accusation-root" class="shell-view" data-shell-view="accusation" hidden></section>
+        <section id="view-resolution-root" class="shell-view" data-shell-view="resolution" hidden></section>
+        <section id="view-dsa-root" class="shell-view" data-shell-view="dsa" hidden></section>
+      </main>
+    </div>
+  </section>
+
+  <!-- ==================== MODALS ==================== -->
+  <!-- How to Play -->
+  <div id="modal-howto" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 class="modal-title">How to Investigate</h2>
+        <button class="btn btn-ghost" data-close-modal="modal-howto">Close</button>
+      </div>
+      <div class="modal-body">
+        <ol class="briefing-list" style="color:var(--text-primary);">
+          <li><strong>Examine the Scene:</strong> Explore academy locations to collect reliable records, including hidden drawers.</li>
+          <li><strong>Question Suspects:</strong> Test alibis and present contradicting records &mdash; note that innocent people may lie for personal reasons.</li>
+          <li><strong>Connect Proof:</strong> Link matching records on the Evidence Board to narrow down who meets every physical condition.</li>
+          <li><strong>Defend Your Verdict:</strong> Name the culprit, the method, and the validated connections that prove your conclusion.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings -->
+  <div id="modal-settings" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 class="modal-title">Settings</h2>
+        <button class="btn btn-ghost" data-close-modal="modal-settings">Close</button>
+      </div>
+      <div class="modal-body">
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">Midnight Chime Audio</div>
+            <div class="setting-desc">Play subtle bell chimes during transitions and briefing reveals.</div>
+          </div>
+          <button id="setting-sound-btn" class="btn btn-secondary">Enabled</button>
+        </div>
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">Reduced Motion</div>
+            <div class="setting-desc">Disable drifting fog, floating dust particles, and staggered reveals.</div>
+          </div>
+          <button id="setting-motion-btn" class="btn btn-secondary">Standard</button>
+        </div>
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">Session Storage</div>
+            <div class="setting-desc">Investigation progress lives on the active local C server (127.0.0.1) for the duration of the server run.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Confirmation -->
+  <div id="modal-confirm" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="confirm-modal-title" class="modal-title">Confirm Action</h2>
+        <button class="btn btn-ghost" data-close-modal="modal-confirm">Cancel</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-modal-msg" style="margin:0;"></p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" data-close-modal="modal-confirm">Keep Progress</button>
+        <button id="btn-confirm-proceed" class="btn btn-wine">Confirm Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Evidence Inspection Overlay -->
+  <div id="modal-evidence" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="evidence-modal-title">
+    <div class="modal-panel modal-panel--evidence">
+      <div class="modal-header">
+        <span class="ev-modal-kicker">Evidence Inspection</span>
+        <button class="btn btn-ghost" data-close-modal="modal-evidence">Close</button>
+      </div>
+      <div id="evidence-modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- DSA Lab Mode Warning -->
+  <div id="modal-dsa-warning" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="dsa-warning-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="dsa-warning-title" class="modal-title">Enter Interactive DSA Laboratory?</h2>
+        <button class="btn btn-ghost" data-close-modal="modal-dsa-warning">Cancel</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin-top:0;">
+          Switching to <strong>DSA Lab Mode</strong> activates the C backend's academic visualisation traces, including candidate elimination matrices, proof expression tree structures, double-hashing probe sequences, and graph traversal states.
+        </p>
+        <p class="setting-desc" style="margin-bottom:0;">
+          Your ongoing investigation progress is preserved. Returning to <strong>Player Mode</strong> immediately re-enables spoiler protection without resetting your case.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" data-close-modal="modal-dsa-warning">Stay in Player Mode</button>
+        <button id="btn-dsa-warning-proceed" class="btn btn-primary">Enter DSA Lab Mode</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/vendor/cytoscape/cytoscape.min.js?v=5d"></script>
+  <script type="module" src="js/main.js?v=5d"></script>
+</body>
+</html>

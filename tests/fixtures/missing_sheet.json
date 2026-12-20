@@ -1,0 +1,229 @@
+{
+  "id": "TEST02",
+  "title": "Test Case: The Missing Answer Sheet",
+  "incident_label": "Missing Sheet",
+  "briefing": "During an exam collection, one answer sheet vanished from Hall B. Three invigilators had access. Only one was logged inside AND handled the stamped collection pouch.",
+  "rules_text": "1. One invigilator acted alone.\n2. Physical records in this tutorial are reliable.",
+  "glossary_text": "Collection pouch: Stamped bag used to transfer scripts to the exam office.",
+  "locations": [
+    {
+      "id": "L01",
+      "name": "Exam Hall",
+      "description": "Hall B invigilator desk and doorway log."
+    },
+    {
+      "id": "L02",
+      "name": "Exam Office",
+      "description": "Sorting table with sealed collection pouches and filing slips."
+    }
+  ],
+  "location_actions": [],
+  "suspects": [
+    {
+      "id": "P01",
+      "name": "Nila",
+      "role": "Junior invigilator",
+      "statement": "\"I checked the desk log and left early.\"",
+      "background": "Assigned to Hall B front row.",
+      "alibi_summary": "Entered Hall B, never touched the office pouch.",
+      "dialogue_root_id": "D_NILA"
+    },
+    {
+      "id": "P02",
+      "name": "Arun",
+      "role": "Senior invigilator",
+      "statement": "\"I carried the collection pouch straight to the office.\"",
+      "background": "Supervised script collection.",
+      "alibi_summary": "Claims he signed the pouch but never re-entered Hall B.",
+      "dialogue_root_id": "D_ARUN"
+    },
+    {
+      "id": "P03",
+      "name": "Zoya",
+      "role": "Office clerk",
+      "statement": "\"I logged pouches at the exam office.\"",
+      "background": "Sorted sealed pouches at the sorting table.",
+      "alibi_summary": "Stayed in the Exam Office.",
+      "dialogue_root_id": "D_ZOYA"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E01",
+      "location_id": "L01",
+      "title": "Hall B desk log",
+      "text": "Swipe entries at 12:05 show Nila and Arun inside Hall B.",
+      "is_epilogue": false,
+      "requires_unlock": false,
+      "unlock_action_id": null,
+      "locked_hint": null
+    },
+    {
+      "id": "E02",
+      "location_id": "L01",
+      "title": "Door badge roster",
+      "text": "Badge IDs confirm Nila and Arun entered Hall B at 12:05.",
+      "is_epilogue": false,
+      "requires_unlock": false,
+      "unlock_action_id": null,
+      "locked_hint": null
+    },
+    {
+      "id": "E03",
+      "location_id": "L02",
+      "title": "Stamped collection pouch",
+      "text": "Ink transfer on the pouch seal matches Arun and Zoya.",
+      "is_epilogue": false,
+      "requires_unlock": false,
+      "unlock_action_id": null,
+      "locked_hint": null
+    },
+    {
+      "id": "E04",
+      "location_id": "L02",
+      "title": "Pouch custody log",
+      "text": "Custody signatures confirm Arun and Zoya handled the pouch.",
+      "is_epilogue": false,
+      "requires_unlock": false,
+      "unlock_action_id": null,
+      "locked_hint": null
+    },
+    {
+      "id": "E05",
+      "location_id": "L02",
+      "title": "Filing slip",
+      "text": "The missing sheet was filed inside supplementary booklet #14.",
+      "is_epilogue": false,
+      "requires_unlock": false,
+      "unlock_action_id": null,
+      "locked_hint": null
+    },
+    {
+      "id": "E06",
+      "location_id": "L02",
+      "title": "Supplementary booklet #14",
+      "text": "Booklet #14 contains the tucked answer sheet.",
+      "is_epilogue": false,
+      "requires_unlock": false,
+      "unlock_action_id": null,
+      "locked_hint": null
+    },
+    {
+      "id": "E07",
+      "location_id": "L02",
+      "title": "Confession memo",
+      "text": "Arun tucked the sheet into booklet #14 to hide a grading mistake.",
+      "is_epilogue": true,
+      "requires_unlock": false,
+      "unlock_action_id": null,
+      "locked_hint": null
+    }
+  ],
+  "relation_labels": [
+    "places inside",
+    "handled pouch",
+    "proves filing"
+  ],
+  "link_rules": [
+    {
+      "id": "INSIDE",
+      "evidence_a_id": "E01",
+      "evidence_b_id": "E02",
+      "relation_label": "places inside",
+      "constrains_suspects": true,
+      "connect_incident_to_a": true,
+      "matching_suspect_ids": ["P01", "P02"],
+      "category": "hall access",
+      "consequence": "Nila and Arun were inside Hall B.",
+      "missing_hint": "who was inside Hall B"
+    },
+    {
+      "id": "POUCH",
+      "evidence_a_id": "E03",
+      "evidence_b_id": "E04",
+      "relation_label": "handled pouch",
+      "constrains_suspects": true,
+      "connect_incident_to_a": true,
+      "matching_suspect_ids": ["P02", "P03"],
+      "category": "pouch custody",
+      "consequence": "Arun and Zoya handled the stamped pouch.",
+      "missing_hint": "who handled the stamped pouch"
+    },
+    {
+      "id": "FILED",
+      "evidence_a_id": "E05",
+      "evidence_b_id": "E06",
+      "relation_label": "proves filing",
+      "constrains_suspects": false,
+      "connect_incident_to_a": false,
+      "matching_suspect_ids": ["P01", "P02", "P03"],
+      "category": "filing method",
+      "consequence": "Filing slip and booklet #14 prove the sheet was hidden inside a supplementary booklet.",
+      "missing_hint": "how the sheet was concealed"
+    }
+  ],
+  "methods": [
+    {
+      "id": "M1",
+      "name": "supplementary booklet",
+      "description": "Hide the sheet inside supplementary booklet #14.",
+      "is_correct": true
+    },
+    {
+      "id": "M2",
+      "name": "shredded paper",
+      "description": "Destroy the script completely.",
+      "is_correct": false
+    }
+  ],
+  "pair_hints": [],
+  "dialogue_nodes": [
+    {
+      "id": "D_NILA",
+      "suspect_id": "P01",
+      "speaker_line": "\"I stayed by the front row only.\"",
+      "finding_note": null,
+      "is_confrontation_node": false,
+      "choices": []
+    },
+    {
+      "id": "D_ARUN",
+      "suspect_id": "P02",
+      "speaker_line": "\"I never re-entered Hall B after 12:00.\"",
+      "finding_note": "Arun denies being in Hall B at 12:05.",
+      "is_confrontation_node": false,
+      "choices": []
+    },
+    {
+      "id": "D_ARUN_CONFRONT",
+      "suspect_id": "P02",
+      "speaker_line": "\"Okay, I did step back inside Hall B at 12:05.\"",
+      "finding_note": "Arun admits being in Hall B at 12:05.",
+      "is_confrontation_node": true,
+      "choices": []
+    },
+    {
+      "id": "D_ZOYA",
+      "suspect_id": "P03",
+      "speaker_line": "\"I only sorted pouches in the Exam Office.\"",
+      "finding_note": null,
+      "is_confrontation_node": false,
+      "choices": []
+    }
+  ],
+  "contradictions": [
+    {
+      "id": "C_ARUN",
+      "suspect_id": "P02",
+      "claim_node_id": "D_ARUN",
+      "claim_summary": "Arun denied entering Hall B at 12:05.",
+      "evidence_id": "E01",
+      "unlock_node_id": "D_ARUN_CONFRONT",
+      "finding_text": "E01 logs Arun inside Hall B at 12:05."
+    }
+  ],
+  "hints": [],
+  "postfix_proof_expr": "INSIDE POUCH AND FILED AND",
+  "epilogue_evidence_id": "E07",
+  "solved_walkthrough": "Arun was inside Hall B (INSIDE), handled the pouch (POUCH), and concealed the sheet in booklet #14 (FILED)."
+}
