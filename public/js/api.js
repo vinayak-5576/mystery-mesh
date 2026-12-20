@@ -18,7 +18,7 @@ function loadWasmEngine() {
   if (!wasmCallPromise) {
     wasmCallPromise = new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = "/wasm/mysterymesh.js?v=5d";
+      s.src = "/wasm/mysterymesh.js?v=5d2";
       s.async = true;
       s.onload = () => {
         if (typeof window.createMysteryMeshModule === "function") {
