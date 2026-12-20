@@ -7,7 +7,56 @@ export class ApiError extends Error {
   }
 }
 
+let wasmCallPromise = null;
+
+function isLocalCivetWeb() {
+  const h = window.location.hostname;
+  return h === "127.0.0.1" || h === "localhost";
+}
+
+function loadWasmEngine() {
+  if (!wasmCallPromise) {
+    wasmCallPromise = new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = "/wasm/mysterymesh.js?v=5d";
+      s.async = true;
+      s.onload = () => {
+        if (typeof window.createMysteryMeshModule === "function") {
+          window
+            .createMysteryMeshModule({
+              locateFile: (file) => `/wasm/${file}`,
+            })
+            .then((Mod) => {
+              const fn = Mod.cwrap("mm_wasm_call", "string", ["string", "string", "string"]);
+              resolve(fn);
+            })
+            .catch(reject);
+        } else {
+          reject(new Error("WebAssembly engine initializer missing."));
+        }
+      };
+      s.onerror = () => reject(new Error("Failed to load MysteryMesh WebAssembly engine."));
+      document.head.appendChild(s);
+    });
+  }
+  return wasmCallPromise;
+}
+
 async function request(method, path, body = null) {
+  if (!isLocalCivetWeb()) {
+    const wasmCall = await loadWasmEngine();
+    const raw = wasmCall(method, path, body !== null ? JSON.stringify(body) : "");
+    const envelope = JSON.parse(raw);
+    const status = envelope.status || 500;
+    const payload = envelope.body;
+    if (status < 200 || status >= 300 || !payload?.ok) {
+      const code = payload?.error?.code || `HTTP_${status}`;
+      const msg = payload?.error?.message || `Request failed with HTTP ${status}.`;
+      throw new ApiError(status, code, msg);
+    }
+    return payload.data;
+  }
+
   const options = {
     method,
     headers: {},
